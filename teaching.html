@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141616">
+<title>Teaching &amp; Workshops — Pejman Habibiroudkenar</title>
+<meta name="description" content="Practical robotics teaching, ROS workshops and student projects with Pejman Habibiroudkenar. Aalto University and Aalto Robotic Club.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Teaching &amp; Workshops — Pejman Habibiroudkenar">
+<meta property="og:description" content="Mechatronics courses, ROS workshops and learning through student projects.">
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml">
+<link href="assets/styles.css?v=23" rel="stylesheet">
+<link href="assets/teaching/teaching.css" rel="stylesheet">
+<link href="assets/images/workshop-audience.webp" rel="preload" as="image">
+<script defer src="assets/app.js?v=9"></script>
+<script defer src="assets/teaching/lidar-engine.js"></script>
+<script defer src="assets/teaching/lab.js"></script>
+</head>
+<body class="teaching-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="wordmark" href="index.html#home">Pejman Habibiroudkenar</a><button aria-controls="navigation" aria-expanded="false" class="menu-toggle">Menu <span aria-hidden="true">+</span></button><nav aria-label="Main navigation" id="navigation"><a href="index.html#home">Home</a><a href="index.html#consultancy">Consultancy Services</a><a href="index.html#research">Research</a><a href="index.html#projects">Previous Projects</a><a aria-current="page" href="teaching.html">Teaching</a><a class="nav-contact" href="#contact">Contact</a></nav><div aria-hidden="true" class="reading-progress"><span></span></div></header>
+<main id="main"><div class="story-flow">
+<section class="chapter" data-chapter="teaching" id="teaching" aria-labelledby="teaching-title">
+  <header class="chapter-cover teaching-cover">
+    <img class="chapter-backdrop" src="assets/images/workshop-audience.webp" width="1600" height="1066" alt="Pejman leading a robotics workshop" fetchpriority="high">
+    <div class="cover-shade" aria-hidden="true"></div>
+    <div class="cover-copy wrap"><h1 id="teaching-title">Teaching &amp;<br>Workshops</h1><a class="button primary" href="#teaching-details">Explore</a></div>
+  </header>
+  <div class="chapter-content wrap" id="teaching-details">
+    <p class="teaching-philosophy">Motivate the learner.<br><span>Make the learning path clear.</span></p>
+    <div class="service-grid teaching-scope">
+      <article><h2>Mechatronics</h2><p>Teaching, grading and course development at Aalto University.</p><details class="course-list"><summary>Courses <span aria-hidden="true">+</span></summary><ul><li>Vehicle Mechatronics</li><li>Mechatronic Machine Design</li><li>Mechatronics Project</li></ul></details></article>
+      <article><h2>ROS workshops</h2><p>Hands-on learning through DigiTally and Aalto Robotic Club.</p></article>
+      <article><h2>Student teams</h2><p>Supporting BFMC, Roboracer and multidisciplinary robotics projects.</p></article>
+    </div>
+    <div class="teaching-media">
+      <figure><img src="assets/images/workshop-ros.webp" width="1280" height="960" alt="Pejman presenting ROS to participants working on laptops" loading="lazy"><figcaption>ROS workshops</figcaption></figure>
+      <figure><img src="assets/teaching/vehicle-project.jpg" width="1280" height="960" alt="A student project team beside their mobile robot" loading="lazy"><figcaption>Vehicle Mechatronics</figcaption></figure>
+      <figure class="teaching-video"><video controls playsinline preload="none" width="720" height="1280" poster="assets/teaching/helsinki-week-poster.jpg" aria-label="Helsinki Week guest lecture excerpt"><source src="assets/teaching/helsinki-week.mp4" type="video/mp4"><a href="assets/teaching/helsinki-week.mp4">Watch the lecture clip</a></video><figcaption>Helsinki Week · Guest lecture</figcaption></figure>
+    </div>
+    <details class="deep-dive teaching-demo" id="interactive-lesson"><summary>Try a LiDAR lesson <span aria-hidden="true">+</span></summary><p class="demo-intro">Move the robot. Change the noise. See which surfaces it can detect.</p>
+      <div class="lab-shell">
+<div class="lab-bar"><div class="lab-name"><svg aria-hidden="true" fill="none" height="22" viewbox="0 0 24 24" width="22"><circle cx="12" cy="12" r="3" stroke="currentColor"></circle><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-dasharray="2 4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3" stroke="currentColor"></path></svg><span>Perception playground</span></div><span class="lab-badge">2D simulated LiDAR</span></div>
+<div class="lab-body">
+<div class="lab-view">
+<div class="view-caption"><span>Top view · 12 × 8 m room</span><span id="pose-label">Robot: x 3.0 m / y 4.0 m</span></div>
+<div class="canvas-wrap"><img alt="Example LiDAR scan: the robot sees the nearest room and obstacle surfaces, while some surfaces are hidden behind obstacles." height="640" id="lab-fallback" loading="lazy" src="assets/teaching/lidar-example.svg" width="960"/><canvas aria-label="Simulated room with walls, obstacles, a robot and LiDAR returns. Move the robot with the labelled position sliders below." height="640" hidden="" id="lidar-canvas" role="img" width="960">The interactive canvas requires JavaScript. LiDAR rays stop at the first visible surface; obstacles hide surfaces behind them. Noise scatters the measured points.</canvas><div aria-hidden="true" class="canvas-help" hidden="" id="canvas-help">Click an open space to move the robot</div></div>
+<div class="legend"><span><i class="legend-robot"></i>Robot</span><span><i class="legend-return"></i>Measured return</span><span><i class="legend-wall"></i>Surface</span></div>
+<div class="readouts"><div><span id="return-count">120</span><small>returns / scan</small></div><div><span id="noise-readout">0.019 m</span><small>mean absolute range error</small></div><div><span id="coverage-readout">3.0°</span><small>angular step</small></div></div>
+</div>
+<form aria-label="LiDAR simulation controls" class="lab-controls" hidden="">
+<p class="control-heading">Change one thing. Observe.</p>
+<label for="ray-count">Measurements per scan <output for="ray-count" id="ray-output">120</output></label><input id="ray-count" max="240" min="24" step="24" type="range" value="120"/>
+<label for="sensor-noise">Range noise <output for="sensor-noise" id="noise-output">0.04 m</output></label><input id="sensor-noise" max="0.24" min="0" step="0.01" type="range" value="0.04"/><p class="control-hint">Uniform error between −noise and +noise.</p>
+<label for="robot-x">Robot position · x <output for="robot-x" id="x-output">3.0 m</output></label><input id="robot-x" max="11.6" min="0.4" step="0.1" type="range" value="3"/>
+<label for="robot-y">Robot position · y <output for="robot-y" id="y-output">4.0 m</output></label><input id="robot-y" max="7.6" min="0.4" step="0.1" type="range" value="4"/>
+<label class="check-label"><input checked="" id="show-rays" type="checkbox"/> Show measurement rays</label>
+<div class="lab-buttons"><button class="button primary" id="new-scan" type="button">New scan</button><button class="button secondary" id="reset-lab" type="button">Reset</button></div>
+<p class="lab-status" id="lab-status" role="status">A simulated scan from the robot’s current position.</p>
+</form>
+</div>
+<noscript><p class="noscript-note">Enable JavaScript to interact with this demonstration. The lesson and explanations below remain available.</p></noscript>
+</div>
+      <p class="demo-note">Illustrative 2D simulation with a known robot pose. <a class="text-link" href="assets/teaching/lidar-engine.js">View the code</a></p>
+    </details>
+    <div class="content-links"><a class="text-link" href="https://site.aaltoroboticsclub.fi/" target="_blank" rel="noopener noreferrer">Aalto Robotics Club</a><a class="text-link" href="assets/documents/Pejman-Habibiroudkenar-General-CV.pdf" download>Download CV</a></div>
+  </div>
+</section>
+<section class="contact-section" data-chapter="contact" id="contact" aria-labelledby="contact-title"><div class="wrap contact-inner"><h2 id="contact-title">Let’s teach robotics.</h2><a class="contact-email" href="mailto:pejman.habibiroudkenar@aalto.fi">pejman.habibiroudkenar@aalto.fi</a><div class="contact-links"><a href="index.html">Main website</a><a href="https://github.com/Pejman712" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/pejman-habibiroudkenar-003119217" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div></section>
+</div></main>
+<footer class="wrap site-footer"><a class="monogram" href="index.html" aria-label="Main website">P<span>H</span><i></i></a><p>© <span id="year">2026</span> Pejman Habibiroudkenar</p><a href="#teaching">Back to top</a></footer>
+</body>
+</html>

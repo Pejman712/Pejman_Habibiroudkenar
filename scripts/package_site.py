@@ -6,7 +6,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent.parent
 DEST = ROOT / "site-release"
 DEST.mkdir(exist_ok=True)
-for name in ("index.html", ".nojekyll"):
+for name in ("index.html", "teaching.html", ".nojekyll"):
     shutil.copy2(ROOT / name, DEST / name)
 shutil.copytree(ROOT / "assets", DEST / "assets", dirs_exist_ok=True)
 archive = ROOT / "pejman-website.zip"
